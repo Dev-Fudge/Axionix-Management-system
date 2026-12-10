@@ -100,6 +100,18 @@ Vite listens on all interfaces (`--host 0.0.0.0`). Open the URL it prints (usual
 | `npm run preview` | Serve the production build |
 | `npm run lint` | ESLint |
 
+## Deploy on Vercel (`app.axionixsurveyors.com`)
+
+Keep `www.axionixsurveyors.com` as the public site. Host this staff app on **`app.axionixsurveyors.com`**.
+
+1. In Vercel, import [Dev-Fudge/Axionix-Management-system](https://github.com/Dev-Fudge/Axionix-Management-system).
+2. Set **Root Directory** to `frontend`. Framework: Vite. Build: `npm run build`. Output: `dist`.
+3. Add environment variables: `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`, `VITE_SUPABASE_DOCUMENTS_BUCKET`.
+4. Deploy, then under **Settings → Domains** add `app.axionixsurveyors.com`. If Vercel does not already manage the zone, add the CNAME it shows (usually `cname.vercel-dns.com`).
+5. In **Supabase → Authentication → URL configuration**, set Site URL to `https://app.axionixsurveyors.com` and allow redirects for `https://app.axionixsurveyors.com/**`.
+
+`frontend/vercel.json` rewrites unknown paths to `index.html` so React Router URLs work on refresh.
+
 ## Auth and data access
 
 - Sign-in is email and password via `supabase.auth.signInWithPassword`.

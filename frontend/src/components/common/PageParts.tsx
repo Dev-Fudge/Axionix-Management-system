@@ -1,0 +1,5 @@
+import type { ReactNode } from 'react'
+import { ChevronRight } from 'lucide-react'
+
+export function Breadcrumbs({items}:{items:{label:string;href?:string}[]}) { return <nav aria-label="Breadcrumb" className="mb-2 flex items-center gap-1 text-xs text-slate-500">{items.map((item,i)=><span key={item.label} className="flex items-center gap-1">{i>0&&<ChevronRight size={12}/>}<span className={i===items.length-1?'text-slate-700':'hover:text-slate-900'}>{item.label}</span></span>)}</nav> }
+export function PageHeader({title,description,actions,breadcrumbs}:{title:string;description?:string;actions?:ReactNode;breadcrumbs?:{label:string;href?:string}[]}) { return <header className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between"> <div>{breadcrumbs&&<Breadcrumbs items={breadcrumbs}/>}<h1 className="text-2xl font-semibold tracking-tight text-slate-950">{title}</h1>{description&&<p className="mt-1 text-sm text-slate-500">{description}</p>}</div>{actions&&<div className="flex flex-wrap gap-2">{actions}</div>}</header> }

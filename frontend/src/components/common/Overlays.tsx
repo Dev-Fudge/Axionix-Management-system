@@ -1,0 +1,6 @@
+import type { ReactNode } from 'react'
+import { X } from 'lucide-react'
+import { PrimaryButton, SecondaryButton } from './Common'
+
+export function Modal({open,title,children,onClose}:{open:boolean;title:string;children:ReactNode;onClose:()=>void}) { if(!open)return null; return <div className="fixed inset-0 z-50 grid place-items-center bg-slate-950/40 p-4" role="dialog" aria-modal="true"><div className="max-h-[90vh] w-full max-w-lg overflow-auto rounded-xl bg-white shadow-2xl"><header className="flex items-center justify-between border-b px-5 py-4"><h2 className="font-semibold text-slate-900">{title}</h2><button aria-label="Close" onClick={onClose} className="rounded p-1 text-slate-500 hover:bg-slate-100"><X size={18}/></button></header><div className="p-5">{children}</div></div></div> }
+export function ConfirmationDialog({open,title,message,onConfirm,onClose}:{open:boolean;title:string;message:string;onConfirm:()=>void;onClose:()=>void}) { return <Modal open={open} title={title} onClose={onClose}><p className="text-sm text-slate-600">{message}</p><div className="mt-6 flex justify-end gap-2"><SecondaryButton onClick={onClose}>Cancel</SecondaryButton><PrimaryButton onClick={onConfirm}>Confirm</PrimaryButton></div></Modal> }
